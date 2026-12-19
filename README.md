@@ -2,6 +2,22 @@
 
 A bilingual wedding invitation and guest management web application built with Next.js, React, TypeScript, Tailwind CSS, and Supabase. It brings digital invitations, RSVP registration, QR entry passes, and event check-in together in one mobile-friendly experience.
 
+## Screenshots
+
+The following screenshots show the application using fictional event details and sample guest registrations.
+
+### Event details
+
+![Wedding event information, venue and countdown](docs/screenshots/event-details.png)
+
+### RSVP registration
+
+![Guest registration form with attendance selection](docs/screenshots/rsvp-registration.png)
+
+### Admin dashboard
+
+![Guest management dashboard with sample registrations and check-in statuses](docs/screenshots/admin-dashboard.png)
+
 ## Features
 
 ### Guest experience
