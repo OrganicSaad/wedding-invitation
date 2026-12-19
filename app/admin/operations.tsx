@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight, LockKeyhole, LogOut } from 'lucide-react';
 import { errorCode, weddingRequest } from '@/lib/browser';
-import type { Role } from '@/lib/wedding';
+import { canManageCheckIns, type Role } from '@/lib/wedding';
 import Dashboard from './dashboard';
 import Scanner from './scanner';
 
@@ -67,13 +67,13 @@ export default function Operations({ area }: { area: 'admin' | 'scan' }) {
     <div className="ops-shell">
       {!checked ? <p role="status">Checking sign-in…</p> : !role ? <section className="ops-card login-card">
         <LockKeyhole size={24} />
-        <h1>{area === 'admin' ? 'Admin sign-in' : 'Scanner sign-in'}</h1>
+        <h1>{area === 'admin' ? 'Staff sign-in' : 'Scanner sign-in'}</h1>
         <form className="field-stack" onSubmit={login}>
           <label>Email<input name="email" required type="email" autoComplete="username" /></label>
           <label>Password<input name="password" required type="password" autoComplete="current-password" /></label>
           <button className="button primary" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</button>
         </form>
-      </section> : area === 'scan' ? <Scanner role={role} /> : role === 'admin' ? <Dashboard /> :
+      </section> : area === 'scan' ? <Scanner role={role} /> : canManageCheckIns(role) ? <Dashboard isAdmin={role === 'admin'} /> :
         <section className="ops-card login-card">
           <h1>Account access</h1><p>This account is assigned to the scanner.</p>
           <a href="/scan" className="button primary">Open scanner</a>

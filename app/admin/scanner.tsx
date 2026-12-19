@@ -5,7 +5,7 @@ import { Camera, CircleAlert, CircleCheck, ImagePlus, ScanLine, UserRound } from
 import Link from 'next/link';
 import type { IScannerControls } from '@zxing/browser';
 import { errorCode, weddingRequest } from '@/lib/browser';
-import { kuwaitDateTime, type Role, type ScanResult } from '@/lib/wedding';
+import { canManageCheckIns, kuwaitDateTime, type Role, type ScanResult } from '@/lib/wedding';
 
 type Scan = { qr: string; requestId?: string };
 type ScanRequest = { scan: Scan; mode: 'inspect' | 'check-in' };
@@ -155,13 +155,13 @@ export default function Scanner({ role }: { role: Role }) {
   }
 
   const result = review?.result;
-  const canUndo = role === 'admin' && Boolean(result?.registrationId && result.checkInId) &&
+  const canUndo = canManageCheckIns(role) && Boolean(result?.registrationId && result.checkInId) &&
     (result?.status === 'accepted' || result?.status === 'used');
 
   return <section className="scanner-shell">
     <div className="ops-title">
-      <div>{role !== 'admin' && <p className="eyebrow">{labels[role]}</p>}<h1>Scan guest pass</h1></div>
-      {role === 'admin' && <Link href="/admin" className="button secondary">Back to dashboard</Link>}
+      <div>{(role === 'men' || role === 'women') && <p className="eyebrow">{labels[role]}</p>}<h1>Scan guest pass</h1></div>
+      {canManageCheckIns(role) && <Link href="/admin" className="button secondary">Back to dashboard</Link>}
     </div>
     <div className="ops-card scanner-card">
       {liveCameraAvailable === false ? <p>Take a photo of the guest’s QR code to scan it.</p> : <div className="scanner-preview">

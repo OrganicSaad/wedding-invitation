@@ -95,6 +95,7 @@ input::placeholder { color: #697468; opacity: 1; }
 .pass-card h3 { font-size: 1.25rem; font-weight: 750; }
 .pass-card img { border: 1px solid var(--line); border-radius: .35rem; }
 .pass-card > p { color: var(--subtle); font-size: .86rem; }
+.pass-card > .pass-warning { color: #a51f2d; font-weight: 750; }
 .pass-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #e2ebdf; }
 .guest-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.3rem; padding: 1.35rem; color: var(--subtle); font-size: .83rem; }
 .guest-footer span:first-child { font-weight: 700; color: var(--ink); }
@@ -139,6 +140,11 @@ th { color: var(--subtle); background: #f7f4ec; font-weight: 650; }
 .replacement { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1rem; margin-bottom: 1rem; }
 .replacement p { margin: .3rem 0 .6rem; }
 .replacement .secondary { margin-inline-start: .35rem; }
+.guest-qr { width: min(24rem, calc(100% - 2rem)); margin: auto; padding: 1.25rem; text-align: center; }
+.guest-qr::backdrop { background: rgb(0 0 0 / .55); }
+.guest-qr p { margin: .5rem 0; overflow-wrap: anywhere; }
+.guest-qr img { display: block; width: min(100%, 16rem); height: auto; margin: .75rem auto; }
+.guest-qr form { margin-top: .6rem; }
 .scanner-shell { max-width: 37rem; margin-inline: auto; }
 .scanner-card { padding: .85rem; }
 .scanner-preview { position: relative; display: grid; place-items: center; aspect-ratio: 4/3; background: #24362b; color: #fffdf7; border-radius: .55rem; overflow: hidden; }

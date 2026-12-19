@@ -297,4 +297,44 @@ test('RSVP and check-in rules are enforced in Postgres', async (t) => {
     assert.equal((await manage(no.id, admin, 'removed')).status, 'ok');
     assert.deepEqual(await register('No Guest', true), { status: 'ok', attending: true });
   });
+
+  await t.test('adds general scanner access without changing existing accounts, passes, or arrivals', async () => {
+    async function existingRows() {
+      const staff = await db.query('select * from public.wedding_staff order by user_id');
+      const guests = await db.query('select * from public.registrations order by id');
+      const arrivals = await db.query('select * from public.check_ins order by registration_id');
+      return [staff.rows, guests.rows, arrivals.rows];
+    }
+
+    const before = await existingRows();
+    await db.exec('reset role');
+    const scannerMigration = new URL('../supabase/migrations/202612130001_scanner_role.sql', import.meta.url);
+    await db.exec(await readFile(scannerMigration, 'utf8'));
+    const scanner = randomUUID();
+    await db.query('insert into auth.users values ($1)', [scanner]);
+    await db.exec('set role service_role');
+    assert.deepEqual(await existingRows(), before);
+    await db.query("insert into public.wedding_staff values ($1, 'scanner')", [scanner]);
+
+    const guest = await newGuest('Scanner Role Guest');
+    assert.equal((await review(guest.pass_id, scanner)).status, 'ready');
+    const request = randomUUID();
+    const arrival = await review(guest.pass_id, scanner, request);
+    assert.equal(arrival.status, 'accepted');
+    assert.equal(arrival.entrance, null);
+    assert.equal(arrival.registrationId, guest.id);
+    assert.equal(arrival.checkInId, request);
+    assert.equal((await review(guest.pass_id, men)).checkInId, undefined);
+    assert.equal((await undo(guest.id, men, request)).status, 'forbidden');
+    assert.equal((await undo(guest.id, scanner, request)).status, 'undone');
+    assert.equal((await review(guest.pass_id, scanner, request)).status, 'undone');
+
+    for (const operation of ['revoked', 'removed', 'reissued']) {
+      assert.equal((await manage(guest.id, scanner, operation)).status, 'forbidden');
+    }
+    const manualArrival = await manual(guest.id, scanner);
+    assert.equal(manualArrival.status, 'accepted');
+    assert.equal((await undo(guest.id, admin, manualArrival.checkInId)).status, 'undone');
+    assert.equal((await pass(guest.pass_id, women)).entrance, 'women');
+  });
 });

@@ -1,5 +1,9 @@
-export type Role = 'admin' | 'men' | 'women';
-export type Entrance = Exclude<Role, 'admin'>;
+export type Entrance = 'men' | 'women';
+export type Role = 'admin' | 'scanner' | Entrance;
+
+export function canManageCheckIns(role: Role) {
+  return role === 'admin' || role === 'scanner';
+}
 
 export interface EventSettings {
   couple_ar: string;

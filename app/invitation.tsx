@@ -21,6 +21,7 @@ const copy = {
     submit: 'إرسال الرد', waiting: 'يرجى الانتظار…',
     closed: 'انتهى التسجيل. يمكنك الوصول إلى رمزك المحفوظ في هذا المتصفح.',
     pass: 'رمز الدخول', save: 'تنزيل الرمز كصورة', present: 'احتفظ بالصورة وأبرزها عند الوصول إلى أيّ من المدخلين.',
+    passWarning: 'نزّل رمز الدخول هذا ولا تشاركه مع أي شخص.',
     used: 'تم تسجيل الوصول بهذا الرمز.', revoked: 'أُلغي هذا الرمز. يرجى التواصل مع العائلة.',
     passLink: 'رمز الدخول', retry: 'إعادة المحاولة',
     errors: {
@@ -49,6 +50,7 @@ const copy = {
     submit: 'Send RSVP', waiting: 'Please wait…',
     closed: 'Registration is closed. You can still access any pass saved in this browser.',
     pass: 'Entry pass', save: 'Download QR image', present: 'Save this image and show it at either entrance when you arrive.',
+    passWarning: 'Download this QR code and do not share it with anyone.',
     used: 'This pass has been checked in.', revoked: 'This pass was revoked. Please contact the family.',
     passLink: 'My QR pass', retry: 'Try again',
     errors: {
@@ -298,6 +300,7 @@ export default function Invitation({ event, available, timestamp, dateLabels }: 
           {pass.image ? <>
             {/* A data URL is generated per registration on the server. */}
             <img src={pass.image} width="220" height="220" alt={t.pass} />
+            <p className="pass-warning">{t.passWarning}</p>
             <p>{t.present}</p>
             <PassDownload key={lang} image={pass.image} name={pass.name} title={t.pass} label={t.save} lang={lang} />
           </> : <p>{pass.status === 'used' ? t.used : t.revoked}</p>}

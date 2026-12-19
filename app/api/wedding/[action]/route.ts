@@ -5,7 +5,7 @@ import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import {
   authClient, configured, database, digest, getStaff, qrImage, qrPng, readEvent, readGuests, readQr, uuidPattern,
 } from '@/lib/server';
-import type { EventSettings, GuestPass } from '@/lib/wedding';
+import { canManageCheckIns, type EventSettings, type GuestPass } from '@/lib/wedding';
 
 type Context = { params: Promise<{ action: string }> };
 const guestCookie = 'wedding-browser';
@@ -89,12 +89,26 @@ export async function GET(request: Request, { params }: Context) {
     const staff = await getStaff();
     if (!staff) return failure('unauthorized', 401);
     if (action === 'session') return json({ role: staff.role });
-    if (staff.role !== 'admin') return failure('forbidden', 403);
     if (action === 'dashboard') {
+      if (!canManageCheckIns(staff.role)) return failure('forbidden', 403);
+      if (staff.role === 'scanner') return json({ guests: await readGuests() });
       const [event, guests] = await Promise.all([readEvent(), readGuests()]);
       return json({ event, guests });
     }
+    if (action === 'guest-pass') {
+      if (!canManageCheckIns(staff.role)) return failure('forbidden', 403);
+      const id = new URL(request.url).searchParams.get('id') ?? '';
+      if (!uuidPattern.test(id)) return failure('missing', 404);
+
+      const { data: pass, error } = await database().from('registrations')
+        .select('full_name,pass_id,revoked_at,check_ins(checked_at)').eq('id', id).maybeSingle();
+      if (error) throw error;
+      if (!pass?.pass_id || pass.revoked_at || pass.check_ins) return failure('missing', 404);
+
+      return json({ name: pass.full_name, image: await qrImage(pass.pass_id) });
+    }
     if (action === 'export') {
+      if (staff.role !== 'admin') return failure('forbidden', 403);
       const rows = await readGuests();
       const lines = rows.map((guest) => [
         guest.full_name, guest.phone, guest.created_at,
@@ -214,8 +228,8 @@ export async function POST(request: Request, { params }: Context) {
       if (data.status === 'forbidden') return failure('forbidden', 403);
       return json(data.status === 'ready' ? { ...data, requestId: randomUUID() } : data);
     }
-    if (staff.role !== 'admin') return failure('forbidden', 403);
     if (action === 'manual-check-in' || action === 'undo-check-in') {
+      if (!canManageCheckIns(staff.role)) return failure('forbidden', 403);
       if (typeof body.id !== 'string' || !uuidPattern.test(body.id)) return failure('invalid', 400);
       const undo = action === 'undo-check-in';
       const requestId = undo ? body.checkInId : randomUUID();
@@ -228,6 +242,7 @@ export async function POST(request: Request, { params }: Context) {
       if (data.status === (undo ? 'undone' : 'accepted')) return json(data);
       return failure(data.status, data.status === 'forbidden' ? 403 : 409);
     }
+    if (staff.role !== 'admin') return failure('forbidden', 403);
     if (action === 'event') {
       const event = eventUpdate(body);
       if (!event) return failure('invalidEvent', 400);

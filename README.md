@@ -41,10 +41,10 @@ Submitting a full name and phone number confirms attendance. **Download QR image
 
 ### Scanner
 
-1. Sign in to the dashboard and select **Scan**. Your admin account also works at `/scan`.
+1. Sign in to the dashboard with the scanner or admin account and select **Scan**. Both accounts also work at `/scan`.
 2. Tap **Start camera** and allow access on the HTTPS site, or use **Scan QR photo**. The photo is decoded on the device.
 3. Check the guest’s name, then choose **Check in** or **Cancel**. Admit the guest after the scanner shows **Guest checked in**.
-4. A second scan shows **Pass already used**. Admins can select **Undo check-in** from that screen. Revoked and invalid passes are rejected.
+4. A second scan shows **Pass already used**. The scanner and admin accounts can select **Undo check-in** from that screen. Revoked and invalid passes are rejected.
 
 If connectivity drops while recording an arrival, select **Retry check-in** when the connection returns to verify the same check-in. The database allows one active check-in per guest.
 
@@ -75,7 +75,11 @@ values ('YOUR_USER_UID', 'admin')
 on conflict (user_id) do update set role = excluded.role;
 ```
 
-The `admin` role grants dashboard and scanner access. Optional scanner-only accounts use the `men` or `women` role. Either can scan any valid pass, and the dashboard shows combined totals.
+The `admin` role grants full dashboard and scanner access. The `men` and `women` roles can scan and check guests in, with each arrival tagged by entrance.
+
+### Set up the scanner account
+
+Follow the [scanner setup guide](SCANNER-SETUP.md) to create the login, assign the role, and verify access on your phone.
 
 ## Where to make changes
 
