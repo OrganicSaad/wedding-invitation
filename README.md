@@ -8,11 +8,21 @@ The following screenshots show the application using fictional event details and
 
 ### Event details
 
-![Wedding event information, venue and countdown](docs/screenshots/event-details.png)
+| English | Arabic |
+| --- | --- |
+| ![Wedding event information, venue and countdown in English](docs/screenshots/event-details.png) | ![Wedding event information, venue and countdown in Arabic](docs/screenshots/event-details-ar.png) |
 
 ### RSVP registration
 
-![Guest registration form with attendance selection](docs/screenshots/rsvp-registration.png)
+| English | Arabic |
+| --- | --- |
+| ![Guest registration form with attendance selection in English](docs/screenshots/rsvp-registration.png) | ![Guest registration form with attendance selection in Arabic](docs/screenshots/rsvp-registration-ar.png) |
+
+### QR entry pass
+
+| English | Arabic |
+| --- | --- |
+| ![Personalized QR entry pass issued after registration in English](docs/screenshots/qr-entry-pass.png) | ![Personalized QR entry pass issued after registration in Arabic](docs/screenshots/qr-entry-pass-ar.png) |
 
 ### Admin dashboard
 
