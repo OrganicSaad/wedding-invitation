@@ -109,6 +109,10 @@ on conflict (user_id) do update set role = excluded.role;
 - `scanner` grants guest lookup, QR pass retrieval, and check-in management access.
 - `men` and `women` grant scanning and check-in access with entrance tracking.
 
+### Optional invitation media
+
+To add a video invitation, create a local `public/` directory, place your own video at `public/wedding.mp4` and optionally a poster at `public/wedding-poster.webp`, then set `NEXT_PUBLIC_INVITATION_VIDEO_URL=/wedding.mp4` and, if applicable, `NEXT_PUBLIC_INVITATION_POSTER_URL=/wedding-poster.webp` in `.env.local`. The media directory is excluded from version control.
+
 ### Run locally
 
 ```bash
@@ -135,7 +139,7 @@ Open the local address printed by the development server. Camera-based scanning 
 | [lib/server.ts](lib/server.ts) | Authentication, database access, and QR signing |
 | [lib/wedding.ts](lib/wedding.ts) | Shared types and event formatting |
 | [supabase/migrations](supabase/migrations) | Database schema and migrations |
-| [public](public) | Invitation media assets |
+| `public/` (optional, local) | User-provided invitation media |
 | [tests](tests) | Database and workflow tests |
 
 ## Testing and deployment

@@ -88,6 +88,8 @@ export default function Invitation({ event, available, timestamp, dateLabels }: 
   const [remaining, setRemaining] = useState<number | null>(null);
   const video = useRef<HTMLVideoElement>(null);
   const t = copy[lang];
+  const videoUrl = process.env.NEXT_PUBLIC_INVITATION_VIDEO_URL;
+  const posterUrl = process.env.NEXT_PUBLIC_INVITATION_POSTER_URL;
   const locale = lang === 'ar' ? 'ar-KW' : 'en-GB';
   const couple = (lang === 'ar' ? event.couple_ar || event.couple_en : event.couple_en || event.couple_ar) || t.invitation;
   const venue = (lang === 'ar' ? event.venue_ar || event.venue_en : event.venue_en || event.venue_ar);
@@ -233,16 +235,16 @@ export default function Invitation({ event, available, timestamp, dateLabels }: 
           {lang === 'ar' ? 'English' : 'العربية'}
         </button>
       </header>
-      <div className="hero-grid">
-        <div className="video-stage">
-          <video ref={video} className="hero-video" poster="/wedding-poster.webp"
+      <div className={videoUrl ? "hero-grid" : "hero-grid hero-grid-no-video"}>
+        {videoUrl && <div className="video-stage">
+          <video ref={video} className="hero-video" poster={posterUrl}
             muted={muted} playsInline controls={nativeControls} preload="metadata" aria-label={t.invitation}
             onPlaying={() => { setPlaying(true); setEnded(false); setVideoError(false); }}
             onPause={() => setPlaying(false)}
             onEnded={() => { setEnded(true); setPlaying(false); }}
             onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
             onError={() => { setPlaying(false); setVideoError(true); }}>
-            <source src="/wedding.mp4" type="video/mp4" onError={() => { setPlaying(false); setVideoError(true); }} />
+            <source src={videoUrl} type="video/mp4" onError={() => { setPlaying(false); setVideoError(true); }} />
           </video>
           {videoError ? <div className="video-prompt">
             <p role="status">{t.videoFailed}</p>
@@ -257,14 +259,14 @@ export default function Invitation({ event, available, timestamp, dateLabels }: 
               <Play size={18} aria-hidden="true" />{t.watch}
             </button>
           </div>)}
-        </div>
+        </div>}
         <div className="hero-content">
           <div className="ornament" aria-hidden="true"><span /></div>
           <p className="hero-date">{fullDate}</p>
           <h1>{couple}</h1>
           <p>{t.welcome}</p>
           <a className="hero-next" href="#details" onClick={goToDetails}>
-            {ended || videoError ? t.details : t.skip}<ArrowDown size={16} />
+            {!videoUrl || ended || videoError ? t.details : t.skip}<ArrowDown size={16} />
           </a>
         </div>
       </div>

@@ -41,7 +41,8 @@ h1, h2, h3, p { margin: 0; }
 .language { justify-self: end; min-height: 40px; border: 1px solid #bfb095; border-radius: 999px; padding: 0 .95rem; font-size: .83rem; }
 .language:hover { background: #ffffff70; }
 .hero-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(2rem, 8vw, 8rem); width: min(calc(100% - 7rem), 63rem); margin: auto; padding: 3.4rem 0 4.6rem; }
-.video-stage { position: relative; width: clamp(15rem, 27vw, 21rem); aspect-ratio: 9 / 16; overflow: hidden; isolation: isolate; border-radius: 50% 50% 9px 9px / 27% 27% 9px 9px; background: #c6baa2 url('/wedding-poster.webp') center/cover no-repeat; box-shadow: 0 15px 32px #3b382a26, 0 0 0 1px #8e714361, 0 0 0 7px #fff9ec8a, 0 0 0 8px #ab906356; }
+.hero-grid-no-video { grid-template-columns: 1fr; min-height: 23rem; }
+.video-stage { position: relative; width: clamp(15rem, 27vw, 21rem); aspect-ratio: 9 / 16; overflow: hidden; isolation: isolate; border-radius: 50% 50% 9px 9px / 27% 27% 9px 9px; background: #c6baa2; box-shadow: 0 15px 32px #3b382a26, 0 0 0 1px #8e714361, 0 0 0 7px #fff9ec8a, 0 0 0 8px #ab906356; }
 .hero-video { display: block; height: 100%; width: 100%; object-fit: contain; }
 .video-actions { position: absolute; inset-inline-end: .7rem; bottom: .7rem; display: flex; gap: .4rem; direction: ltr; }
 .video-button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: #1c2920bd; }
